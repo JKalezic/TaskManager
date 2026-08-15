@@ -9,6 +9,29 @@ static void PrintTask(Task task)
     Console.WriteLine($"[{status}] {task.Id}. {task.Title} [{task.Priority}]");
 }
 
+static void SeedTasks(List<Task> tasks, ref int nextId)
+{
+    string[] titles = { "Buy groceries", "Pay bills", "Call doctor", "Fix bug",
+                        "Write tests", "Read book", "Go for a run", "Clean house",
+                        "Prepare presentation", "Learn LINQ" };
+    string[] priorities = { "Low", "Medium", "High" };
+    Random random = new Random();
+
+    for (int i = 0; i < 30; i++)
+    {
+        tasks.Add(new Task
+        {
+            Id = nextId,
+            Title = $"{titles[i % titles.Length]} {i + 1}",
+            Priority = priorities[random.Next(priorities.Length)]
+        });
+        nextId++;
+    }
+    Console.WriteLine("✓ 30 tasks seeded.");
+}
+
+
+
 List<Task> tasks = new();
 int nextId = 1;
 
@@ -137,6 +160,10 @@ while (true)
                 PrintTask(task);
             }
         }
+    }
+    else if (input == "seed")
+    {
+        SeedTasks(tasks, ref nextId);
     }
     else
     {
